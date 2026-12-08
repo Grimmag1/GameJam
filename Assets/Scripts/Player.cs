@@ -10,11 +10,16 @@ public class Player : MonoBehaviour
 
     public float helium = 0f;
     public float heliumMax = 8f;
+    public int item = 0;
 
     Rigidbody2D body;
     BoxCollider2D box;
     float moveInput;
     bool jumpPressed;
+
+    public float pickupRadius = 1.5f;
+    PickUp held;
+    float facing = 1f;
 
     void Start(){
         body = GetComponent<Rigidbody2D>();
@@ -38,6 +43,8 @@ public class Player : MonoBehaviour
         if (helium <= 0f){
             body.gravityScale = 1f;
             v.x = moveInput * speed * 0.4f;
+        } else if (item == 1){
+            body.gravityScale = 1f;
             if (jumpPressed && IsGrounded()){
                 v.y = jumpPower;
             }
@@ -56,6 +63,11 @@ public class Player : MonoBehaviour
 
     void OnMove(InputValue value){
         moveInput = value.Get<Vector2>().x;
+        if (moveInput > 0.1f){
+            facing = 1f;
+        } else if (moveInput < -0.1f){
+            facing = -1f;
+        }
     }
 
     void OnJump(InputValue value){
@@ -78,6 +90,57 @@ public class Player : MonoBehaviour
 
     public void Refill(){
         helium = heliumMax;
+    }
+
+    void OnInteract(InputValue value){
+        if (!value.isPressed) {
+            return;
+        }
+
+        PickUp nearestItem = FindNearestItem();
+
+        if (nearestItem != null){
+            if (held != null){
+                DropHeld();
+            }
+            held = nearestItem;
+            held.PickUpItem();
+            item = held.item;
+        } else if (held != null) {
+            DropHeld();
+        }
+    }
+
+    void DropHeld(){
+        Vector3 dropPosition = transform.position + new Vector3(facing * 1.1f, 0.3f, 0f);
+        held.Drop(dropPosition);
+        held = null;
+        item = 0;
+    }
+
+    PickUp FindNearestItem(){
+        Collider2D[] itemsInArea = Physics2D.OverlapCircleAll(transform.position, pickupRadius);
+        PickUp bestItem = null;
+        float bestDistance = 999f;
+
+        foreach (Collider2D c_item in itemsInArea){
+            PickUp p = c_item.GetComponent<PickUp>();
+            if (p==null || p.isHeld){
+                continue;
+            }
+            float distance = Vector2.Distance(transform.position, c_item.transform.position);
+            if (distance < bestDistance){
+                bestDistance = distance;
+                bestItem = p;
+            }
+        }
+        return bestItem;
+    }
+
+    void LateUpdate(){
+        if (held !=null){
+            held.transform.position = transform.position + new Vector3(0f, 0.8f, 0f);
+        }
     }
 
     void OnGUI(){
