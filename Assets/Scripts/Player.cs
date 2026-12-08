@@ -17,7 +17,7 @@ public class Player : MonoBehaviour
     float moveInput;
     bool jumpPressed;
 
-    public float pickupRadius = 1.5f;
+    public float pickupRadius = 0.8f;
     PickUp held;
     float facing = 1f;
 
@@ -48,6 +48,9 @@ public class Player : MonoBehaviour
             if (jumpPressed && IsGrounded()){
                 v.y = jumpPower;
             }
+        } else if (item == 2){
+            body.gravityScale = 0f;
+            v.y = 0f;
         } else {
             body.gravityScale = 0f;
             v.y = v.y +6f * Time.fixedDeltaTime;
@@ -112,7 +115,7 @@ public class Player : MonoBehaviour
     }
 
     void DropHeld(){
-        Vector3 dropPosition = transform.position + new Vector3(facing * 1.1f, 0.3f, 0f);
+        Vector3 dropPosition = transform.position + new Vector3(facing * 0.8f, 0.3f, 0f);
         held.Drop(dropPosition);
         held = null;
         item = 0;

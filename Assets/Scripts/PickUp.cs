@@ -20,6 +20,11 @@ public class PickUp : MonoBehaviour
         if (anvil != null) {
             anvil.SetHanging(false);
         }
+
+        Stone stone = GetComponent<Stone>();
+        if (stone != null) {
+            stone.SetHanging(false);
+        }
     }
     
     public void Drop(Vector3 position){
