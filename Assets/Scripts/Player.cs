@@ -117,10 +117,23 @@ public class Player : MonoBehaviour
     }
 
     void DropHeld(){
-        Vector3 dropPosition = transform.position + new Vector3(facing * 0.8f, 0.3f, 0f);
-        held.Drop(dropPosition);
-        held = null;
-        item = 0;
+        float distance = (box.bounds.size.x + held.size.x) / 2f + 0.05f;
+        float y = box.bounds.min.y + held.size.y / 2f + 0.02f;
+        Vector3 dropPosition = new Vector3(transform.position.x + facing*distance, y, 0f);
+        if (Physics2D.OverlapBox(dropPosition, held.size*0.95f, 0f, groundLayer)==null){
+            held.Drop(dropPosition);
+            held=null;
+            item = 0;
+            return;
+        }
+
+        dropPosition = new Vector3(transform.position.x - facing*distance, y, 0f);
+        if (Physics2D.OverlapBox(dropPosition, held.size*0.95f, 0f, groundLayer)==null){
+            held.Drop(dropPosition);
+            held=null;
+            item = 0;
+            return;
+        }
     }
 
     PickUp FindNearestItem(){

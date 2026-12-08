@@ -4,11 +4,13 @@ public class PickUp : MonoBehaviour
 {
     public int item = 1;
     public bool isHeld = false;
+    public Vector2 size;
 
     Rigidbody2D body;
 
     void Awake() {
         body = GetComponent<Rigidbody2D>();
+        size = GetComponent<Collider2D>().bounds.size;
     }
 
     public void PickUpItem(){
