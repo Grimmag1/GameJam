@@ -21,6 +21,8 @@ public class Player : MonoBehaviour
     PickUp held;
     float facing = 1f;
 
+    bool dead = false;
+
     void Start(){
         body = GetComponent<Rigidbody2D>();
         box = GetComponent<BoxCollider2D>();
@@ -144,6 +146,14 @@ public class Player : MonoBehaviour
         if (held !=null){
             held.transform.position = transform.position + new Vector3(0f, 0.8f, 0f);
         }
+    }
+
+    public void Die(){
+        if (dead) {
+            return;
+        }
+        dead = true;
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
     void OnGUI(){
