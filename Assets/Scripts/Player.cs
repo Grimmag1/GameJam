@@ -10,7 +10,7 @@ public class Player : MonoBehaviour
     public LayerMask groundLayer;
 
     public float helium = 0f;
-    public float heliumMax = 8f;
+    public float heliumMax = 4f;
     public int item = 0;
 
     Rigidbody2D body;

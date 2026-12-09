@@ -183,11 +183,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Player
   speed: 5
   jumpPower: 5
+  slowJumpFactor: 0.75
   groundLayer:
     serializedVersion: 2
     m_Bits: 32768
   helium: 0
-  heliumMax: 8
+  heliumMax: 4
+  item: 0
+  pickupRadius: 0.8
 --- !u!114 &816320527070805446
 MonoBehaviour:
   m_ObjectHideFlags: 0
