@@ -33,6 +33,10 @@ public class Player : MonoBehaviour
         body = GetComponent<Rigidbody2D>();
         box = GetComponent<BoxCollider2D>();
 
+        if (GameState.CheckpointActive) {
+            transform.position = GameState.checkpointPos;
+        }
+
         #if UNITY_EDITOR
         if (giveVentForTestingPurposes){
             GameState.canVent=true;

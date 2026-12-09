@@ -16,13 +16,48 @@ public class MovingWall : MonoBehaviour
     float travelled;
     float releaseTimer;
 
+    public bool waitForStart = false;
+    bool started;
+    public float Travelled {get {return travelled;}}
+    
+    public void Begin(){
+        started = true;
+    }
+
+    public void SetSpeed(float s){
+        speed = s;
+    }
+    
+    public bool Started{
+        get {
+            return started;
+        }
+    }
+
+    public float Speed {
+        get{
+            return speed;
+        }
+    }
+
     void Awake()
     {
         body = GetComponent<Rigidbody2D>();
         startPos = body.position;
+        if (GameState.CheckpointActive){
+            travelled = GameState.wallTravelled;
+            started = GameState.wallStarted;
+            if(GameState.wallSpeed>0f){
+                speed = GameState.wallSpeed;
+            }
+            body.position = startPos + direction.normalized * travelled;
+        }
     }
 
     bool Triggered(){
+        if (waitForStart && !started){
+            return false;
+        }
         if (buttons==null || buttons.Length == 0) {
             return true;
         }
