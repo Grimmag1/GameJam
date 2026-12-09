@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.InputSystem;
+using System.Collections.Generic;
 
 public class Player : MonoBehaviour
 {
@@ -23,6 +24,8 @@ public class Player : MonoBehaviour
     float facing = 1f;
 
     bool dead = false;
+
+    public List<Collectible> pending = new List<Collectible>();
 
     void Start(){
         body = GetComponent<Rigidbody2D>();
@@ -175,7 +178,15 @@ public class Player : MonoBehaviour
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
+    public void BankCollectibles(){
+        foreach (Collectible c in pending){
+            GameState.collected.Add(c.id);
+        }
+        pending.Clear();
+    }
+
     void OnGUI(){
         GUI.Label(new Rect(10,10,300,24), "Helium: "+ helium.ToString("0.0"));
+        GUI.Label(new Rect(10,30,300,24), "Collected: " + (GameState.collected.Count + pending.Count));
     }
 }

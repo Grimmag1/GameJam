@@ -10,10 +10,12 @@ public class LevelExit : MonoBehaviour
         if (used){
             return;
         }
-        if (other.GetComponent<Player>()==null){
+        Player player = other.GetComponent<Player>();
+        if (player==null){
             return;
         }
         used = true;
+        player.BankCollectibles();
         LoadNext();
     }
 
