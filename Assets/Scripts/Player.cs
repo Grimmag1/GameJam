@@ -6,6 +6,7 @@ public class Player : MonoBehaviour
 {
     public float speed = 5f;
     public float jumpPower = 5f;
+    public float slowJumpFactor = 0.75f;
     public LayerMask groundLayer;
 
     public float helium = 0f;
@@ -44,7 +45,12 @@ public class Player : MonoBehaviour
 
         if (helium <= 0f){
             body.gravityScale = 1f;
-            v.x = moveInput * speed * 0.4f;
+            if (item==1){
+                v.x = moveInput * speed * 0.4f;
+            }
+            if (jumpPressed && IsGrounded() && item!=1){
+                v.y=jumpPower * slowJumpFactor;
+            }
         } else if (item == 1){
             body.gravityScale = 1f;
             if (jumpPressed && IsGrounded()){
