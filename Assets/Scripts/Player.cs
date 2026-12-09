@@ -36,9 +36,15 @@ public class Player : MonoBehaviour
         if (Keyboard.current != null && Keyboard.current.rKey.wasPressedThisFrame){
             SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
         }
-        helium = helium - Time.deltaTime;
-        if (helium < 0f){
-            helium = 0f;
+        if (GameState.canVent && helium > 0f){
+            if (Keyboard.current != null && Keyboard.current.qKey.wasPressedThisFrame){
+                helium = 0f;
+            }
+        } else {
+            helium = helium - Time.deltaTime;
+            if (helium < 0f){
+                helium = 0f;
+            }
         }
     }
 
