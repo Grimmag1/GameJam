@@ -27,9 +27,17 @@ public class Player : MonoBehaviour
 
     public List<Collectible> pending = new List<Collectible>();
 
+    public bool giveVentForTestingPurposes = false;
+
     void Start(){
         body = GetComponent<Rigidbody2D>();
         box = GetComponent<BoxCollider2D>();
+
+        #if UNITY_EDITOR
+        if (giveVentForTestingPurposes){
+            GameState.canVent=true;
+        }
+        #endif
     }
 
     void Update(){
@@ -40,11 +48,10 @@ public class Player : MonoBehaviour
             if (Keyboard.current != null && Keyboard.current.qKey.wasPressedThisFrame){
                 helium = 0f;
             }
-        } else {
-            helium = helium - Time.deltaTime;
-            if (helium < 0f){
-                helium = 0f;
-            }
+        }
+        helium = helium - Time.deltaTime;
+        if (helium < 0f){
+            helium = 0f;
         }
     }
 
