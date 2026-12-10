@@ -45,6 +45,10 @@ public class Player : MonoBehaviour
     }
 
     void Update(){
+        if (Time.timeScale == 0f){
+            return;
+        }
+
         if (Keyboard.current != null && Keyboard.current.rKey.wasPressedThisFrame){
             SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
         }
@@ -102,6 +106,9 @@ public class Player : MonoBehaviour
     }
 
     void OnJump(InputValue value){
+        if (Time.timeScale == 0f){
+            return;
+        }
         if (value.isPressed) {
             jumpPressed = true;
         }
@@ -124,6 +131,10 @@ public class Player : MonoBehaviour
     }
 
     void OnInteract(InputValue value){
+        if (Time.timeScale == 0f){
+            return;
+        }
+        
         if (!value.isPressed) {
             return;
         }
