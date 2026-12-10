@@ -200,6 +200,7 @@ public class Player : MonoBehaviour
             GameState.collected.Add(c.id);
         }
         pending.Clear();
+        Save.SaveCollected();
     }
 
     void OnGUI(){

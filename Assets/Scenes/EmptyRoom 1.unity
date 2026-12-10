@@ -975,6 +975,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1824301348259527015, guid: 9de128002a29fa8418c4d3bb04dfc664, type: 3}
+      propertyPath: id
+      value: level15_c
+      objectReference: {fileID: 0}
     - target: {fileID: 3429708776611830332, guid: 9de128002a29fa8418c4d3bb04dfc664, type: 3}
       propertyPath: m_Name
       value: Coin (2)
@@ -1184,6 +1188,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1824301348259527015, guid: 9de128002a29fa8418c4d3bb04dfc664, type: 3}
+      propertyPath: id
+      value: level15_a
+      objectReference: {fileID: 0}
     - target: {fileID: 3429708776611830332, guid: 9de128002a29fa8418c4d3bb04dfc664, type: 3}
       propertyPath: m_Name
       value: Coin
@@ -4372,6 +4380,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1824301348259527015, guid: 9de128002a29fa8418c4d3bb04dfc664, type: 3}
+      propertyPath: id
+      value: level15_b
+      objectReference: {fileID: 0}
     - target: {fileID: 3429708776611830332, guid: 9de128002a29fa8418c4d3bb04dfc664, type: 3}
       propertyPath: m_Name
       value: Coin (1)

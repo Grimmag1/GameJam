@@ -8,8 +8,53 @@ EditorBuildSettings:
   - enabled: 0
     path: Assets/Scenes/SampleScene.unity
     guid: 8c9cfa26abfee488c85f1582747f6a02
-  - enabled: 0
+  - enabled: 1
+    path: Assets/Scenes/MainMenu.unity
+    guid: 76603ec096cf7a9479eb0caa1bb20e45
+  - enabled: 1
+    path: Assets/Scenes/TestRoom.unity
+    guid: 94e98039124f03946b8c21c96aa5a910
+  - enabled: 1
+    path: Assets/Scenes/Levels/Level01.unity
+    guid: c4828e93617b43848b7cb42174c64442
+  - enabled: 1
+    path: Assets/Scenes/Levels/Level02.unity
+    guid: b8fe177bebaa70e4b9673e228e681929
+  - enabled: 1
+    path: Assets/Scenes/Levels/Level03.unity
+    guid: c680de6376494774f844bc902460ccda
+  - enabled: 1
+    path: Assets/Scenes/Levels/Level04.unity
+    guid: 3aea9923dedfca34eb8368213020ac0a
+  - enabled: 1
+    path: Assets/Scenes/Levels/Level05.unity
+    guid: 95b287f9eb0b0354a8cfc52050639351
+  - enabled: 1
+    path: Assets/Scenes/Levels/Level06.unity
+    guid: 275e5ba2e30c14942a12bd679e7e1271
+  - enabled: 1
+    path: Assets/Scenes/Levels/Level07.unity
+    guid: 200bfa6db34e6a141a44a2c5f15b9cb5
+  - enabled: 1
+    path: Assets/Scenes/Levels/Level08.unity
+    guid: 6367e115288bb3c44bb01282a2deb982
+  - enabled: 1
+    path: Assets/Scenes/Levels/Level09.unity
+    guid: e421986d3a149a04f8ff17c86adfe281
+  - enabled: 1
+    path: Assets/Scenes/Levels/Level10.unity
+    guid: bd74fb88c674ab148be5bfe431694320
+  - enabled: 1
+    path: Assets/Scenes/Levels/Level11.unity
+    guid: 00f3797b4ef7ec54f8d671f4b071d28d
+  - enabled: 1
+    path: Assets/Scenes/Levels/Level12.unity
+    guid: eb1b50676c72d17498c5b1b20ff5dc72
+  - enabled: 1
     path: Assets/Scenes/Levels/Level13.unity
     guid: 873c7bf8466456f45977e44e4c955cb4
+  - enabled: 1
+    path: Assets/Scenes/Levels/Level14.unity
+    guid: 4dfad8d0d628d364f90a3f8eef8ccca7
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

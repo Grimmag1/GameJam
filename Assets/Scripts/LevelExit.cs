@@ -29,6 +29,9 @@ public class LevelExit : MonoBehaviour
         if (next >= SceneManager.sceneCountInBuildSettings){
             next = 0;
         }
+
+        Save.Unlock(next);
+
         SceneManager.LoadScene(next);
     }
 }
