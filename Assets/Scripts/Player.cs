@@ -114,7 +114,7 @@ public class Player : MonoBehaviour
         }
     }
 
-    bool IsGrounded(){
+    public bool IsGrounded(){
         Vector2 center = new Vector2(box.bounds.center.x, box.bounds.min.y - 0.025f);
         Vector2 size = new Vector2(box.bounds.size.x * 0.9f, 0.05f);
         Collider2D hit = Physics2D.OverlapBox(center, size, 0f, groundLayer);
@@ -134,7 +134,7 @@ public class Player : MonoBehaviour
         if (Time.timeScale == 0f){
             return;
         }
-        
+
         if (!value.isPressed) {
             return;
         }

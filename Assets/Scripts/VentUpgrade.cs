@@ -2,27 +2,37 @@ using UnityEngine;
 
 public class VentUpgrade : MonoBehaviour
 {
-    Vector3 startPos;
+    public Sprite closedSprite;
+    public Sprite openSprite;
+
+    SpriteRenderer sr;
+
+    void Awake(){
+        sr = GetComponentInChildren<SpriteRenderer>();
+    }
+
     void Start()
     {
         if (GameState.canVent){
-            Destroy(gameObject);
-            return;
+            Open();
+        } else {
+            sr.sprite = closedSprite;
         }
-        startPos = transform.position;
-    }
-
-    void Update()
-    {
-        transform.position = startPos + new Vector3(0f, Mathf.Sin(Time.time * 2f)*0.1f, 0f);
     }
 
     void OnTriggerEnter2D(Collider2D other){
         Player player = other.GetComponent<Player>();
-        if (player == null){
+        if (player == null || GameState.canVent){
             return;
         }
         GameState.canVent = true;
-        Destroy(gameObject);
+        PlayerPrefs.SetInt("vent", 1);
+        PlayerPrefs.Save();
+        Open();
+    }
+
+    void Open(){
+        sr.sprite = openSprite;
+        GetComponent<Collider2D>().enabled = false;
     }
 }

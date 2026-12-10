@@ -41,10 +41,13 @@ public static class Save
         PlayerPrefs.Save();
         GameState.collected.Clear();
         GameState.ClearCheckpoint();
+        PlayerPrefs.DeleteKey("vent");
+        GameState.canVent = false;
     }
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     static void LoadOnStart(){
         LoadCollected();
+        GameState.canVent = PlayerPrefs.GetInt("vent", 0)==1;
     }
 }
