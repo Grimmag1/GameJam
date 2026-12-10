@@ -843,6 +843,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1824301348259527015, guid: 9de128002a29fa8418c4d3bb04dfc664, type: 3}
+      propertyPath: id
+      value: level10_a
+      objectReference: {fileID: 0}
     - target: {fileID: 3429708776611830332, guid: 9de128002a29fa8418c4d3bb04dfc664, type: 3}
       propertyPath: m_Name
       value: Coin
